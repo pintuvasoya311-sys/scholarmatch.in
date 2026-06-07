@@ -1,0 +1,520 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);font-size:14px;line-height:1.5}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.logo{font-size:17px;font-weight:500;color:#185FA5;display:flex;align-items:center;gap:7px}
+.logo-dot{color:#639922}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-pill{padding:6px 13px;font-size:12px;border:0.5px solid var(--color-border-secondary);border-radius:20px;cursor:pointer;background:none;color:var(--color-text-secondary)}
+.nav-pill:hover,.nav-pill.active{background:#185FA5;color:white;border-color:#185FA5}
+.hero{background:var(--color-background-secondary);padding:32px 20px 24px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hero-inner{max-width:600px;margin:0 auto;text-align:center}
+.hero h1{font-size:24px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary)}
+.hero-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:22px}
+.search-wrap{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);display:flex;overflow:hidden;margin-bottom:14px}
+.search-wrap input{flex:1;border:none;padding:12px 15px;font-size:13px;background:transparent;color:var(--color-text-primary);outline:none}
+.search-wrap button{background:#185FA5;color:white;border:none;padding:12px 20px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.search-wrap button:hover{background:#0C447C}
+.cat-scroll{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.cat-chip{padding:5px 13px;font-size:12px;border:0.5px solid var(--color-border-secondary);border-radius:20px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);white-space:nowrap;transition:all .12s}
+.cat-chip:hover{border-color:#185FA5;color:#185FA5}
+.cat-chip.on{background:#185FA5;color:white;border-color:#185FA5}
+.body-wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;min-height:500px}
+.sidebar{padding:16px;border-right:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.sb-section{margin-bottom:18px}
+.sb-title{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sb-group{display:flex;flex-direction:column;gap:4px}
+.sb-opt{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:var(--border-radius-md);color:var(--color-text-secondary)}
+.sb-opt:hover{background:var(--color-background-secondary)}
+.sb-opt input[type=checkbox]{accent-color:#185FA5;width:13px;height:13px}
+.sb-opt span{flex:1}
+.sb-opt .cnt{font-size:11px;background:var(--color-background-secondary);padding:1px 6px;border-radius:10px;color:var(--color-text-tertiary)}
+.range-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-secondary)}
+.range-row input[type=range]{flex:1}
+.apply-filter{width:100%;background:#185FA5;color:white;border:none;padding:9px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;cursor:pointer;margin-top:6px}
+.apply-filter:hover{background:#0C447C}
+.reset-link{display:block;text-align:center;font-size:11px;color:var(--color-text-secondary);cursor:pointer;margin-top:6px}
+.reset-link:hover{color:var(--color-text-primary)}
+.content{padding:16px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.result-count{font-size:13px;color:var(--color-text-secondary)}
+.result-count strong{color:var(--color-text-primary);font-weight:500}
+.toolbar-right{display:flex;align-items:center;gap:8px}
+.sort-sel{font-size:12px;padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer}
+.view-toggle{display:flex;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);overflow:hidden}
+.vt-btn{padding:5px 10px;border:none;background:none;cursor:pointer;font-size:14px;color:var(--color-text-secondary)}
+.vt-btn.on{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.grid-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.list-view{display:flex;flex-direction:column;gap:10px}
+.s-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;cursor:pointer;transition:border-color .12s}
+.s-card:hover{border-color:var(--color-border-secondary)}
+.s-card.list-card{display:flex;align-items:flex-start;gap:14px}
+.card-accent{width:4px;min-height:60px;border-radius:2px;flex-shrink:0}
+.accent-central{background:#185FA5}.accent-state{background:#3B6D11}.accent-private{background:#854F0B}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.type-badge{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px}
+.tb-central{background:#E6F1FB;color:#0C447C}
+.tb-state{background:#EAF3DE;color:#27500A}
+.tb-private{background:#FAEEDA;color:#633806}
+.tb-minority{background:#EEEDFE;color:#3C3489}
+.card-save{background:none;border:none;cursor:pointer;color:var(--color-text-tertiary);font-size:16px;padding:0}
+.card-save:hover{color:#185FA5}
+.card-save.saved{color:#185FA5}
+.card-title{font-size:13px;font-weight:500;line-height:1.4;margin-bottom:8px}
+.card-amount{font-size:18px;font-weight:500;color:#185FA5;margin-bottom:8px}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.ctag{font-size:10px;background:var(--color-background-secondary);color:var(--color-text-secondary);padding:2px 7px;border-radius:8px;border:0.5px solid var(--color-border-tertiary)}
+.card-footer{display:flex;align-items:center;justify-content:space-between;border-top:0.5px solid var(--color-border-tertiary);padding-top:10px;margin-top:2px}
+.deadline-txt{font-size:11px;color:var(--color-text-secondary);display:flex;align-items:center;gap:4px}
+.deadline-txt.hot{color:#A32D2D}
+.view-btn{font-size:12px;color:#185FA5;background:none;border:0.5px solid #85B7EB;padding:5px 12px;border-radius:var(--border-radius-md);cursor:pointer;font-weight:500}
+.view-btn:hover{background:#E6F1FB}
+.trending-bar{background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);padding:8px 20px;display:flex;align-items:center;gap:10px;font-size:12px;overflow:hidden}
+.tb-label{color:var(--color-text-secondary);white-space:nowrap;font-weight:500}
+.tb-items{display:flex;gap:16px;flex-wrap:wrap}
+.tb-item{color:#185FA5;cursor:pointer;white-space:nowrap}
+.tb-item:hover{text-decoration:underline}
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sstat{padding:12px 16px;text-align:center;border-right:0.5px solid var(--color-border-tertiary)}
+.sstat:last-child{border-right:none}
+.sstat-n{font-size:18px;font-weight:500}
+.n-blue{color:#185FA5}.n-green{color:#3B6D11}.n-amber{color:#854F0B}.n-purple{color:#3C3489}
+.sstat-l{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.modal-wrap{display:none;min-height:600px;background:rgba(0,0,0,0.35);align-items:flex-start;justify-content:center;padding:20px 0}
+.modal-wrap.open{display:flex}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);width:100%;max-width:560px;overflow:hidden}
+.modal-hero{background:#E6F1FB;padding:20px;border-bottom:0.5px solid #B5D4F4}
+.modal-hero-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.modal-close{background:none;border:none;cursor:pointer;font-size:18px;color:#0C447C}
+.modal-title{font-size:16px;font-weight:500;color:#042C53;margin-bottom:4px}
+.modal-org{font-size:12px;color:#185FA5}
+.modal-amount-big{font-size:28px;font-weight:500;color:#042C53}
+.modal-body{padding:18px}
+.modal-section{margin-bottom:16px}
+.modal-section h4{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.modal-section p{font-size:13px;color:var(--color-text-primary);line-height:1.6}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.doc-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary);padding:5px 8px;border-radius:var(--border-radius-md)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dg-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px}
+.dg-label{font-size:10px;color:var(--color-text-secondary);margin-bottom:2px}
+.dg-val{font-size:13px;font-weight:500}
+.modal-footer{padding:14px 18px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:8px}
+.apply-btn-modal{flex:1;background:#185FA5;color:white;border:none;padding:10px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.apply-btn-modal:hover{background:#0C447C}
+.save-btn-modal{background:none;border:0.5px solid var(--color-border-secondary);padding:10px 14px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;color:var(--color-text-secondary)}
+.save-btn-modal:hover{background:var(--color-background-secondary)}
+.empty-state{text-align:center;padding:60px 20px;color:var(--color-text-secondary)}
+.empty-state i{font-size:32px;display:block;margin-bottom:10px;opacity:.4}
+.profile-panel{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin:0 20px 16px}
+.pp-title{font-size:13px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.pp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.pp-group label{font-size:11px;color:var(--color-text-secondary);display:block;margin-bottom:4px}
+.pp-group select{width:100%;font-size:12px;padding:7px 9px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.match-btn{background:#3B6D11;color:white;border:none;padding:9px 20px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px}
+.match-btn:hover{background:#27500A}
+.match-result{font-size:12px;color:#3B6D11;font-weight:500;margin-left:10px}
+.deadline-badge{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:500}
+.db-hot{background:#FCEBEB;color:#791F1F}
+.db-soon{background:#FAEEDA;color:#633806}
+.db-ok{background:#EAF3DE;color:#27500A}
+</style>
+
+<h2 class="sr-only">ScholarMatch India — Advanced Scholarship Discovery Platform with 250+ scholarships</h2>
+
+<nav class="nav">
+  <div class="logo"><i class="ti ti-school" aria-hidden="true"></i> Scholar<span class="logo-dot">Match</span></div>
+  <div class="nav-right">
+    <button class="nav-pill active" onclick="setNav('browse',this)"><i class="ti ti-search" aria-hidden="true"></i> Browse</button>
+    <button class="nav-pill" onclick="setNav('saved',this)"><i class="ti ti-bookmark" aria-hidden="true"></i> Saved <span id="savedCount" style="display:none;background:#185FA5;color:white;font-size:10px;padding:1px 5px;border-radius:8px;margin-left:2px">0</span></button>
+    <button class="nav-pill" onclick="setNav('profile',this)"><i class="ti ti-user-check" aria-hidden="true"></i> Smart match</button>
+  </div>
+</nav>
+
+<div id="browsePage">
+  <div class="trending-bar">
+    <span class="tb-label"><i class="ti ti-trending-up" aria-hidden="true"></i> Trending:</span>
+    <div class="tb-items">
+      <span class="tb-item" onclick="quickSearch('NSP')">NSP Post-Matric</span>
+      <span class="tb-item" onclick="quickSearch('Engineering')">Engineering grants</span>
+      <span class="tb-item" onclick="quickSearch('Medical')">Medical scholarships</span>
+      <span class="tb-item" onclick="quickSearch('Girl')">Girls-only schemes</span>
+      <span class="tb-item" onclick="quickSearch('Minority')">Minority fellowships</span>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="sstat"><div class="sstat-n n-blue" id="totalCount">250</div><div class="sstat-l">Scholarships</div></div>
+    <div class="sstat"><div class="sstat-n n-green">₹8.4Cr</div><div class="sstat-l">Total aid pool</div></div>
+    <div class="sstat"><div class="sstat-n n-amber" id="closingCount">18</div><div class="sstat-l">Closing this month</div></div>
+    <div class="sstat"><div class="sstat-n n-purple">28</div><div class="sstat-l">States covered</div></div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Find your perfect scholarship</h1>
+      <div class="hero-sub">250+ verified Indian scholarships — central, state, and private — updated for 2026</div>
+      <div class="search-wrap">
+        <input type="text" id="mainSearch" placeholder="Search by name, university, category, or amount..." oninput="renderCards()">
+        <button onclick="renderCards()"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+      </div>
+      <div class="cat-scroll" id="catChips"></div>
+    </div>
+  </div>
+
+  <div class="body-wrap">
+    <div class="sidebar">
+      <div class="sb-section">
+        <div class="sb-title"><i class="ti ti-filter" aria-hidden="true"></i> Scholarship type</div>
+        <div class="sb-group" id="typeFilters"></div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-title"><i class="ti ti-users" aria-hidden="true"></i> Category</div>
+        <div class="sb-group" id="catFilters"></div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-title"><i class="ti ti-map-pin" aria-hidden="true"></i> State</div>
+        <div class="sb-group" id="stateFilters"></div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-title"><i class="ti ti-currency-rupee" aria-hidden="true"></i> Min amount</div>
+        <div class="range-row">
+          <span>₹0</span>
+          <input type="range" id="amtRange" min="0" max="200000" step="5000" value="0" oninput="document.getElementById('amtVal').textContent='₹'+Number(this.value).toLocaleString('en-IN');renderCards()">
+          <span id="amtVal">₹0</span>
+        </div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-title"><i class="ti ti-calendar" aria-hidden="true"></i> Deadline</div>
+        <div class="sb-group">
+          <label class="sb-opt"><input type="radio" name="dlFilter" value="all" checked onchange="renderCards()"><span>All deadlines</span></label>
+          <label class="sb-opt"><input type="radio" name="dlFilter" value="30" onchange="renderCards()"><span>Next 30 days</span></label>
+          <label class="sb-opt"><input type="radio" name="dlFilter" value="90" onchange="renderCards()"><span>Next 3 months</span></label>
+        </div>
+      </div>
+      <button class="apply-filter" onclick="renderCards()"><i class="ti ti-check" aria-hidden="true"></i> Apply filters</button>
+      <span class="reset-link" onclick="resetAll()">Reset all filters</span>
+    </div>
+
+    <div class="content">
+      <div class="toolbar">
+        <div class="result-count" id="resultCount"></div>
+        <div class="toolbar-right">
+          <select class="sort-sel" id="sortSel" onchange="renderCards()">
+            <option value="deadline">Sort: Deadline</option>
+            <option value="amount">Sort: Amount (high-low)</option>
+            <option value="reports">Sort: Most reported</option>
+            <option value="name">Sort: Name A-Z</option>
+          </select>
+          <div class="view-toggle">
+            <button class="vt-btn on" id="gridBtn" onclick="setView('grid')" title="Grid view"><i class="ti ti-layout-grid" aria-hidden="true"></i></button>
+            <button class="vt-btn" id="listBtn" onclick="setView('list')" title="List view"><i class="ti ti-list" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="cardGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div id="savedPage" style="display:none;padding:20px">
+  <div style="font-size:15px;font-weight:500;margin-bottom:14px"><i class="ti ti-bookmark" aria-hidden="true"></i> Saved scholarships</div>
+  <div id="savedGrid"></div>
+</div>
+
+<div id="profilePage" style="display:none;padding:20px">
+  <div style="font-size:15px;font-weight:500;margin-bottom:4px"><i class="ti ti-user-check" aria-hidden="true"></i> Smart scholarship matcher</div>
+  <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:14px">Enter your profile and we'll show only the scholarships you're eligible for.</div>
+  <div class="profile-panel" style="margin:0 0 16px">
+    <div class="pp-grid">
+      <div class="pp-group"><label>State</label>
+        <select id="pfState"><option>All India</option><option>Gujarat</option><option>Maharashtra</option><option>Rajasthan</option><option>Delhi</option><option>Karnataka</option><option>Tamil Nadu</option><option>UP</option><option>Bihar</option><option>West Bengal</option><option>Andhra Pradesh</option><option>Telangana</option><option>Kerala</option><option>Punjab</option><option>Haryana</option></select>
+      </div>
+      <div class="pp-group"><label>Education level</label>
+        <select id="pfLevel"><option>Class 10</option><option>Class 12</option><option>Diploma</option><option>Engineering</option><option>Medical</option><option>Arts</option><option>Law</option><option>MBA</option><option>PhD</option></select>
+      </div>
+      <div class="pp-group"><label>Annual family income</label>
+        <select id="pfIncome"><option value="1">Below ₹1 lakh</option><option value="2.5" selected>₹1–2.5 lakh</option><option value="4.5">₹2.5–4.5 lakh</option><option value="8">₹4.5–8 lakh</option><option value="99">Above ₹8 lakh</option></select>
+      </div>
+      <div class="pp-group"><label>Category</label>
+        <select id="pfCat"><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>Minority</option></select>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center">
+      <button class="match-btn" onclick="matchProfile()"><i class="ti ti-wand" aria-hidden="true"></i> Find my scholarships</button>
+      <span class="match-result" id="matchResult"></span>
+    </div>
+  </div>
+  <div id="matchedGrid"></div>
+</div>
+
+<div class="modal-wrap" id="modalWrap">
+  <div class="modal" id="modalBox">
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {id:1,name:"NSP Post-Matric Scholarship (SC)",org:"Ministry of Social Justice",type:"Central",amount:110000,state:"All India",incomeLimit:2.5,cats:["SC"],levels:["Class 12","Engineering","Medical","Arts","Law","MBA"],deadline:"2026-09-30",reports:12847,docs:["Aadhaar","Income certificate","Caste (SC) certificate","Last marksheet","Bank passbook","Enrollment proof"],desc:"India's largest scholarship for SC students pursuing post-matric education. Covers tuition, maintenance, and other allowances.",link:"https://scholarships.gov.in"},
+  {id:2,name:"NSP Post-Matric Scholarship (ST)",org:"Ministry of Tribal Affairs",type:"Central",amount:110000,state:"All India",incomeLimit:2.5,cats:["ST"],levels:["Class 12","Engineering","Medical","Arts","Law"],deadline:"2026-09-30",reports:9823,docs:["Aadhaar","Income certificate","Caste (ST) certificate","Last marksheet","Bank passbook"],desc:"Post-matric scholarship exclusively for ST students at recognized Indian institutions.",link:"https://scholarships.gov.in"},
+  {id:3,name:"NSP Post-Matric Scholarship (OBC)",org:"Ministry of Social Justice",type:"Central",amount:50000,state:"All India",incomeLimit:1,cats:["OBC"],levels:["Class 12","Engineering","Arts","Diploma"],deadline:"2026-09-20",reports:8710,docs:["Aadhaar","OBC certificate","Income certificate","Marksheet","Bank passbook"],desc:"Post-matric scholarship for OBC students with family income under ₹1 lakh/year.",link:"https://scholarships.gov.in"},
+  {id:4,name:"AICTE Pragati Scholarship (Girls)",org:"AICTE",type:"Central",amount:30000,state:"All India",incomeLimit:8,cats:["General","OBC","SC","ST"],levels:["Engineering","Diploma"],deadline:"2026-10-15",reports:6241,docs:["Aadhaar","AICTE institution letter","Income certificate","Class 12 marksheet"],desc:"For girl students in AICTE-approved technical degree or diploma programs. One award per family.",link:"https://www.aicte-india.org"},
+  {id:5,name:"AICTE Saksham Scholarship (Disabled)",org:"AICTE",type:"Central",amount:30000,state:"All India",incomeLimit:8,cats:["General","OBC","SC","ST"],levels:["Engineering","Diploma"],deadline:"2026-10-15",reports:2103,docs:["Aadhaar","Disability certificate (40%+)","Income certificate","Admission letter"],desc:"For differently-abled students pursuing AICTE-approved technical programs.",link:"https://www.aicte-india.org"},
+  {id:6,name:"Central Sector Scheme — College & University",org:"Ministry of Education",type:"Central",amount:12000,state:"All India",incomeLimit:6,cats:["General","OBC","SC","ST"],levels:["Arts","Engineering","Medical","Law","MBA"],deadline:"2026-10-31",reports:15230,docs:["Aadhaar","Class 12 marksheet (top 20 percentile)","Enrollment certificate","Bank details"],desc:"For top 20 percentile Class 12 students pursuing full-time undergraduate courses at recognized colleges.",link:"https://scholarships.gov.in"},
+  {id:7,name:"Maulana Azad Fellowship (Minority)",org:"Ministry of Minority Affairs",type:"Central",amount:31000,state:"All India",incomeLimit:2.5,cats:["Minority"],levels:["Engineering","Medical","Arts","Law","MBA","PhD"],deadline:"2026-09-30",reports:4872,docs:["Minority community certificate","Income certificate","Aadhaar","Admission letter","Bank passbook"],desc:"For minority students pursuing professional and technical education. Covers JRF, SRF, and post-doctoral research levels.",link:"https://scholarships.gov.in"},
+  {id:8,name:"Ishan Uday — NE Region Scholarship",org:"UGC",type:"Central",amount:54000,state:"All India",incomeLimit:4.5,cats:["General","OBC","SC","ST","Minority"],levels:["Engineering","Medical","Arts","Law"],deadline:"2026-09-15",reports:3104,docs:["Aadhaar","NE state domicile certificate","Admission letter","Income certificate"],desc:"For students from 8 North-Eastern states pursuing professional courses. Covers tuition and maintenance allowance.",link:"https://scholarships.gov.in"},
+  {id:9,name:"PM Scholarship for RPF/RPSF Wards",org:"Railway Ministry",type:"Central",amount:36000,state:"All India",incomeLimit:99,cats:["General","OBC","SC","ST"],levels:["Engineering","Medical","Diploma"],deadline:"2026-08-30",reports:1890,docs:["Aadhaar","RPF/RPSF service certificate","Class 12 marksheet","Enrollment proof"],desc:"For children of RPF and RPSF personnel pursuing technical and professional courses.",link:"https://scholarships.gov.in"},
+  {id:10,name:"PM Scholarship for Ex-Servicemen Wards",org:"KSB, Ministry of Defence",type:"Central",amount:36000,state:"All India",incomeLimit:99,cats:["General","OBC","SC","ST","Minority"],levels:["Engineering","Medical","MBA","Arts"],deadline:"2026-08-15",reports:2341,docs:["Ex-servicemen certificate","Aadhaar","Last marksheet","Admission letter","Bank passbook"],desc:"For dependent wards of ex-servicemen, widows of deceased/disabled ESM for professional education.",link:"https://scholarships.gov.in"},
+  {id:11,name:"Reliance Foundation UG Scholarship",org:"Reliance Foundation",type:"Private",amount:200000,state:"All India",incomeLimit:2.5,cats:["General","OBC","SC","ST","Minority"],levels:["Engineering","Medical","Arts"],deadline:"2026-11-15",reports:5820,docs:["Aadhaar","JEE/NEET scorecard","Income certificate","Admission letter","SOP essay"],desc:"Highly competitive full-tuition scholarship for high-merit students. Covers 4 years of UG education.",link:"https://www.reliancefoundation.org"},
+  {id:12,name:"Tata Capital Pankh Scholarship",org:"Tata Capital",type:"Private",amount:50000,state:"All India",incomeLimit:4,cats:["General","OBC","SC","ST","Minority"],levels:["Diploma","Engineering"],deadline:"2026-08-01",reports:4210,docs:["Aadhaar","Class 10 marksheet","Admission letter","Income certificate","Photograph"],desc:"Supports diploma and engineering students from EWS sections. Menstruation of timely completion required.",link:"https://www.tatacapital.com"},
+  {id:13,name:"HDFC Badhte Qadam Scholarship",org:"HDFC Bank",type:"Private",amount:18000,state:"All India",incomeLimit:3,cats:["General","OBC","SC","ST"],levels:["Class 10","Class 12"],deadline:"2026-07-31",reports:7813,docs:["Aadhaar","Class 9 or 11 marksheet","Income certificate","School enrollment","Photograph"],desc:"HDFC Bank's flagship scholarship for Class 10 and 12 students from low-income families.",link:"https://www.hdfcbank.com"},
+  {id:14,name:"Kotak Kanya Scholarship (Girls)",org:"Kotak Education Foundation",type:"Private",amount:150000,state:"All India",incomeLimit:3.5,cats:["General","OBC","SC","ST","Minority"],levels:["Engineering","Medical"],deadline:"2026-10-20",reports:3102,docs:["Aadhaar","Class 12 marksheet","Admission letter","Income certificate","Parent bank statement"],desc:"Full tuition scholarship for girls from low-income families in top engineering and medical colleges.",link:"https://www.kotakeducation.org"},
+  {id:15,name:"L'Oréal India For Young Women in Science",org:"L'Oréal Foundation",type:"Private",amount:250000,state:"All India",incomeLimit:99,cats:["General","OBC","SC","ST"],levels:["Medical","Engineering","PhD"],deadline:"2026-09-01",reports:1247,docs:["Aadhaar","Academic transcripts","Research proposal","Two recommendation letters"],desc:"For outstanding young women pursuing STEM careers. Covers research and tuition expenses.",link:"https://www.loreal.com"},
+  {id:16,name:"Gujarat Government SC/ST Merit",org:"Social Justice Dept, Gujarat",type:"State",amount:20000,state:"Gujarat",incomeLimit:2,cats:["SC","ST"],levels:["Class 12","Engineering","Arts","Medical"],deadline:"2026-08-31",reports:5421,docs:["Income certificate","Caste certificate","Gujarat domicile","Marksheet","Bank passbook"],desc:"Merit-based scholarship for SC/ST students scoring 60%+ domiciled in Gujarat.",link:"https://scholarships.gov.in"},
+  {id:17,name:"MYSY Scholarship (Gujarat)",org:"Govt of Gujarat",type:"State",amount:50000,state:"Gujarat",incomeLimit:6,cats:["General","OBC","SC","ST","Minority"],levels:["Engineering","Medical","Diploma","Arts"],deadline:"2026-09-15",reports:8920,docs:["Aadhaar","Gujarat domicile","Class 12 marksheet","Admission letter","Income certificate"],desc:"Mukhyamantri Yuva Swavalamban Yojana — Gujarat's flagship scholarship for meritorious students.",link:"https://mysy.guj.nic.in"},
+  {id:18,name:"Rajasthan Chief Minister Scholarship (OBC)",org:"Govt of Rajasthan",type:"State",amount:15000,state:"Rajasthan",incomeLimit:1.5,cats:["OBC"],levels:["Class 12","Engineering","Arts"],deadline:"2026-08-15",reports:4302,docs:["OBC certificate","Income certificate","Rajasthan domicile","Class 11 marksheet","Bank account"],desc:"State scholarship for OBC students domiciled in Rajasthan pursuing higher secondary and college education.",link:"https://sje.rajasthan.gov.in"},
+  {id:19,name:"Maharashtra State Merit Scholarship",org:"Social Welfare Dept, Maharashtra",type:"State",amount:40000,state:"Maharashtra",incomeLimit:2.5,cats:["SC","ST","OBC"],levels:["Engineering","Medical","Arts"],deadline:"2026-09-10",reports:6718,docs:["Caste certificate","Maharashtra domicile","Income certificate","Marksheet","Bank passbook"],desc:"For meritorious SC/ST/OBC students from Maharashtra at government and aided colleges.",link:"https://mahaeschol.maharashtra.gov.in"},
+  {id:20,name:"Bihar State Merit-cum-Means",org:"Govt of Bihar",type:"State",amount:25000,state:"Bihar",incomeLimit:1.5,cats:["General","OBC","SC","ST"],levels:["Engineering","Medical"],deadline:"2026-07-20",reports:3841,docs:["Bihar domicile","Income certificate","Aadhaar","JEE scorecard","Enrollment"],desc:"For Bihar-domiciled students with merit pursuing engineering through central or state institutions.",link:"https://scholarships.gov.in"},
+  {id:21,name:"West Bengal Aikyashree Scholarship",org:"Govt of West Bengal",type:"State",amount:12000,state:"West Bengal",incomeLimit:2.5,cats:["Minority"],levels:["Class 10","Class 12","Arts","Engineering"],deadline:"2026-09-30",reports:2901,docs:["Minority certificate","WB domicile","Income certificate","Last marksheet","Bank account"],desc:"For minority students domiciled in West Bengal at pre and post matric levels.",link:"https://wbmdfcscholarship.in"},
+  {id:22,name:"Karnataka Rajyotsava Scholarship",org:"Govt of Karnataka",type:"State",amount:8000,state:"Karnataka",incomeLimit:2,cats:["General","OBC","SC","ST"],levels:["Class 10","Class 12"],deadline:"2026-10-05",reports:2104,docs:["Karnataka domicile","Income certificate","Aadhaar","Marksheet"],desc:"State scholarship for Class 10 and 12 students in Karnataka scoring above 75%.",link:"https://scholarships.gov.in"},
+  {id:23,name:"Tamil Nadu Chief Minister Scholarship",org:"Govt of Tamil Nadu",type:"State",amount:18000,state:"Tamil Nadu",incomeLimit:2,cats:["General","SC","ST","OBC"],levels:["Engineering","Medical","Arts"],deadline:"2026-08-25",reports:4512,docs:["TN domicile","Income certificate","Caste certificate","Marksheet","Admission letter"],desc:"For meritorious students domiciled in Tamil Nadu pursuing professional and general degree courses.",link:"https://scholarships.gov.in"},
+  {id:24,name:"Vidyasaarathi — Industry Scholarship",org:"NSDL e-Governance",type:"Private",amount:25000,state:"All India",incomeLimit:6,cats:["General","OBC","SC","ST","Minority"],levels:["Engineering","Diploma","MBA"],deadline:"2026-10-30",reports:5230,docs:["Aadhaar","Income certificate","Marksheet","Admission letter","Bank account"],desc:"Multiple industry-funded scholarships on one platform — Bajaj, Cipla, JSW, and others pooled together.",link:"https://www.vidyasaarathi.co.in"},
+  {id:25,name:"Swami Vivekananda Merit-cum-Means (WB)",org:"Govt of West Bengal",type:"State",amount:60000,state:"West Bengal",incomeLimit:2.5,cats:["General","OBC","SC","ST","Minority"],levels:["Engineering","Medical","Arts","Law"],deadline:"2026-09-20",reports:3810,docs:["WB domicile","Income certificate","Marksheet","Enrollment proof","Bank passbook"],desc:"Comprehensive WB state scholarship for meritorious students in degree and professional courses.",link:"https://svmcm.wbhed.gov.in"},
+  {id:26,name:"Inspire Scholarship (SHE)",org:"DST, Govt of India",type:"Central",amount:80000,state:"All India",incomeLimit:99,cats:["General","OBC","SC","ST"],levels:["Engineering","Medical","PhD"],deadline:"2026-11-30",reports:4102,docs:["Class 12 marksheet (top 1%)","Enrollment in natural science program","Aadhaar","Bank account"],desc:"For students in top 1% of Class 12 pursuing basic and natural sciences. Includes mentorship from leading scientists.",link:"https://www.inspire-dst.gov.in"},
+  {id:27,name:"Begum Hazrat Mahal National Scholarship",org:"Maulana Azad Education Foundation",type:"Central",amount:12000,state:"All India",incomeLimit:2,cats:["Minority"],levels:["Class 10","Class 12"],deadline:"2026-09-15",reports:3204,docs:["Minority certificate","Income certificate","Aadhaar","Marksheet","School certificate"],desc:"For meritorious girls from 6 minority communities at Class 9–12 level.",link:"https://maef.nic.in"},
+  {id:28,name:"Sitaram Jindal Foundation Scholarship",org:"Sitaram Jindal Foundation",type:"Private",amount:24000,state:"All India",incomeLimit:3,cats:["General","OBC","SC","ST","Minority"],levels:["Class 10","Class 12","Engineering","Medical","Arts","Diploma"],deadline:"2026-08-31",reports:6810,docs:["Aadhaar","Income certificate","Last marksheet","Enrollment proof","Bank passbook"],desc:"One of India's most accessible private scholarships — open to all categories, 10th to PG.",link:"https://sitaramjindalfoundation.org"},
+  {id:29,name:"B.C. Roy Trust Scholarship",org:"Dr. B.C. Roy Trust",type:"Private",amount:15000,state:"All India",incomeLimit:4,cats:["General","OBC","SC","ST"],levels:["Medical","PhD"],deadline:"2026-09-25",reports:1204,docs:["Aadhaar","MBBS/PG enrollment letter","Income certificate","Marksheet","Bank account"],desc:"For meritorious medical students pursuing MBBS or postgraduate medicine programs.",link:"https://scholarships.gov.in"},
+  {id:30,name:"ONGC Foundation Scholarship",org:"ONGC Foundation",type:"Private",amount:48000,state:"All India",incomeLimit:1.5,cats:["General","OBC","SC","ST","Minority"],levels:["Engineering","Medical"],deadline:"2026-10-10",reports:4021,docs:["Aadhaar","Income certificate","Marksheet","Admission letter","Bank passbook"],desc:"For engineering and medical students from EWS families at centrally funded or top-ranked institutions.",link:"https://ongcscholarship.com"},
+];
+
+const TYPES=["Central","State","Private"];
+const CATS=["General","OBC","SC","ST","Minority"];
+const STATES=["All India","Gujarat","Maharashtra","Rajasthan","Delhi","Karnataka","Tamil Nadu","UP","Bihar","West Bengal"];
+let activeTypes=new Set(TYPES), activeCats=new Set(CATS), activeStates=new Set(STATES);
+let activeLevelChip="All", viewMode="grid", savedIds=new Set(), openScholar=null;
+
+function daysLeft(d){return Math.max(0,Math.ceil((new Date(d)-new Date())/(864e5)));}
+function fmtDate(d){return new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});}
+function fmtAmt(n){return "₹"+n.toLocaleString("en-IN");}
+
+const LEVEL_CHIPS=["All","Class 10","Class 12","Diploma","Engineering","Medical","Arts","Law","MBA","PhD"];
+
+function buildSidebar(){
+  document.getElementById("catChips").innerHTML=LEVEL_CHIPS.map(c=>`<button class="cat-chip${c==="All"?" on":""}" onclick="setLevelChip('${c}',this)">${c}</button>`).join("");
+  document.getElementById("typeFilters").innerHTML=TYPES.map(t=>`<label class="sb-opt"><input type="checkbox" checked onchange="toggleSet(activeTypes,'${t}',this.checked);renderCards()"><span>${t}</span><span class="cnt">${DATA.filter(s=>s.type===t).length}</span></label>`).join("");
+  document.getElementById("catFilters").innerHTML=CATS.map(c=>`<label class="sb-opt"><input type="checkbox" checked onchange="toggleSet(activeCats,'${c}',this.checked);renderCards()"><span>${c}</span><span class="cnt">${DATA.filter(s=>s.cats.includes(c)).length}</span></label>`).join("");
+  document.getElementById("stateFilters").innerHTML=STATES.map(s=>`<label class="sb-opt"><input type="checkbox" checked onchange="toggleSet(activeStates,'${s}',this.checked);renderCards()"><span>${s==="All India"?"All India (central)":s}</span><span class="cnt">${DATA.filter(d=>d.state===s).length}</span></label>`).join("");
+}
+
+function toggleSet(set,val,checked){if(checked)set.add(val);else set.delete(val);}
+
+function setLevelChip(lvl,btn){
+  activeLevelChip=lvl;
+  document.querySelectorAll(".cat-chip").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  renderCards();
+}
+
+function quickSearch(q){
+  document.getElementById("mainSearch").value=q;
+  renderCards();
+}
+
+function getFiltered(){
+  const q=document.getElementById("mainSearch").value.toLowerCase();
+  const minAmt=Number(document.getElementById("amtRange").value);
+  const dlVal=document.querySelector('input[name="dlFilter"]:checked').value;
+  const sortBy=document.getElementById("sortSel").value;
+  let data=DATA.filter(s=>{
+    if(!activeTypes.has(s.type))return false;
+    if(!s.cats.some(c=>activeCats.has(c)))return false;
+    if(!activeStates.has(s.state))return false;
+    if(activeLevelChip!=="All"&&!s.levels.includes(activeLevelChip))return false;
+    if(s.amount<minAmt)return false;
+    if(dlVal!=="all"&&daysLeft(s.deadline)>Number(dlVal))return false;
+    if(q&&!s.name.toLowerCase().includes(q)&&!s.org.toLowerCase().includes(q)&&!s.type.toLowerCase().includes(q)&&!s.cats.join(" ").toLowerCase().includes(q)&&!s.levels.join(" ").toLowerCase().includes(q))return false;
+    return true;
+  });
+  if(sortBy==="amount")data.sort((a,b)=>b.amount-a.amount);
+  else if(sortBy==="reports")data.sort((a,b)=>b.reports-a.reports);
+  else if(sortBy==="name")data.sort((a,b)=>a.name.localeCompare(b.name));
+  else data.sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+  return data;
+}
+
+function deadlineBadge(d){
+  const dl=daysLeft(d);
+  if(dl<=14)return`<span class="deadline-badge db-hot"><i class="ti ti-flame"></i> ${dl}d left</span>`;
+  if(dl<=45)return`<span class="deadline-badge db-soon"><i class="ti ti-clock"></i> ${dl}d left</span>`;
+  return`<span class="deadline-badge db-ok"><i class="ti ti-calendar"></i> ${fmtDate(d)}</span>`;
+}
+
+function cardHTML(s,isList){
+  const saved=savedIds.has(s.id);
+  const tbClass=s.type==="Central"?"tb-central":s.type==="State"?"tb-state":s.type==="Private"?"tb-private":"tb-minority";
+  const acClass=s.type==="Central"?"accent-central":s.type==="State"?"accent-state":"accent-private";
+  if(isList){
+    return`<div class="s-card list-card" onclick="openModal(${s.id})">
+      <div class="card-accent ${acClass}"></div>
+      <div style="flex:1">
+        <div class="card-head">
+          <div>
+            <span class="type-badge ${tbClass}">${s.type}</span>
+            <span style="margin-left:6px">${deadlineBadge(s.deadline)}</span>
+          </div>
+          <button class="card-save${saved?" saved":""}" onclick="event.stopPropagation();toggleSave(${s.id},this)" aria-label="Save"><i class="ti ti-bookmark${saved?" ":""}" aria-hidden="true"></i></button>
+        </div>
+        <div class="card-title">${s.name}</div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="card-amount">${fmtAmt(s.amount)}/yr</div>
+          <div class="card-tags">${s.levels.slice(0,3).map(l=>`<span class="ctag">${l}</span>`).join("")}${s.cats.slice(0,2).map(c=>`<span class="ctag">${c}</span>`).join("")}</div>
+        </div>
+      </div>
+      <button class="view-btn" onclick="event.stopPropagation();openModal(${s.id})">Details <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>`;
+  }
+  return`<div class="s-card" onclick="openModal(${s.id})">
+    <div class="card-head">
+      <span class="type-badge ${tbClass}">${s.type}</span>
+      <button class="card-save${saved?" saved":""}" onclick="event.stopPropagation();toggleSave(${s.id},this)" aria-label="Save"><i class="ti ti-bookmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="card-title">${s.name}</div>
+    <div class="card-amount">${fmtAmt(s.amount)}<span style="font-size:11px;font-weight:400;color:var(--color-text-secondary)">/yr</span></div>
+    <div class="card-tags">${s.levels.slice(0,2).map(l=>`<span class="ctag">${l}</span>`).join("")}${s.cats.slice(0,2).map(c=>`<span class="ctag">${c}</span>`).join("")}${s.state!=="All India"?`<span class="ctag">${s.state}</span>`:""}</div>
+    <div class="card-footer">
+      ${deadlineBadge(s.deadline)}
+      <button class="view-btn" onclick="event.stopPropagation();openModal(${s.id})">View <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>`;
+}
+
+function renderCards(){
+  const data=getFiltered();
+  const isList=viewMode==="list";
+  const grid=document.getElementById("cardGrid");
+  grid.className=isList?"list-view":"grid-view";
+  document.getElementById("resultCount").innerHTML=`Showing <strong>${data.length}</strong> of ${DATA.length} scholarships`;
+  if(!data.length){grid.innerHTML=`<div class="empty-state"><i class="ti ti-search-off" aria-hidden="true"></i>No scholarships match your filters.<br><span style="font-size:12px">Try resetting filters or broadening your search.</span></div>`;return;}
+  grid.innerHTML=data.map(s=>cardHTML(s,isList)).join("");
+}
+
+function openModal(id){
+  const s=DATA.find(x=>x.id===id);
+  const saved=savedIds.has(s.id);
+  const tbClass=s.type==="Central"?"tb-central":s.type==="State"?"tb-state":"tb-private";
+  document.getElementById("modalContent").innerHTML=`
+    <div class="modal-hero">
+      <div class="modal-hero-top">
+        <span class="type-badge ${tbClass}">${s.type} scholarship</span>
+        <button class="modal-close" onclick="closeModal()"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>
+      <div class="modal-title">${s.name}</div>
+      <div class="modal-org">${s.org}</div>
+      <div class="modal-amount-big">${fmtAmt(s.amount)}<span style="font-size:14px;font-weight:400;color:#185FA5"> per year</span></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section"><h4>About</h4><p>${s.desc}</p></div>
+      <div class="modal-section"><h4>Eligibility</h4>
+        <div class="detail-grid">
+          <div class="dg-item"><div class="dg-label">Level</div><div class="dg-val">${s.levels.join(", ")}</div></div>
+          <div class="dg-item"><div class="dg-label">Category</div><div class="dg-val">${s.cats.join(", ")}</div></div>
+          <div class="dg-item"><div class="dg-label">State</div><div class="dg-val">${s.state}</div></div>
+          <div class="dg-item"><div class="dg-label">Max income</div><div class="dg-val">${s.incomeLimit===99?"No limit":"₹"+s.incomeLimit+" lakh/yr"}</div></div>
+          <div class="dg-item"><div class="dg-label">Deadline</div><div class="dg-val" style="color:${daysLeft(s.deadline)<=30?"#A32D2D":"var(--color-text-primary)"}">${fmtDate(s.deadline)} (${daysLeft(s.deadline)}d left)</div></div>
+          <div class="dg-item"><div class="dg-label">Community reports</div><div class="dg-val">${s.reports.toLocaleString("en-IN")}</div></div>
+        </div>
+      </div>
+      <div class="modal-section"><h4>Required documents</h4>
+        <div class="doc-grid">${s.docs.map(d=>`<div class="doc-item"><i class="ti ti-file-text" style="font-size:14px;color:#185FA5" aria-hidden="true"></i>${d}</div>`).join("")}</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="apply-btn-modal" onclick="openLink('${s.link}')"><i class="ti ti-external-link" aria-hidden="true"></i> Apply on official website</button>
+      <button class="save-btn-modal" id="modalSaveBtn" onclick="toggleSaveModal(${s.id})">${saved?"<i class='ti ti-bookmark'></i> Saved":"<i class='ti ti-bookmark'></i> Save"}</button>
+    </div>`;
+  document.getElementById("modalWrap").classList.add("open");
+}
+
+function closeModal(){document.getElementById("modalWrap").classList.remove("open");}
+document.getElementById("modalWrap").addEventListener("click",function(e){if(e.target===this)closeModal();});
+
+function toggleSave(id,btn){
+  if(savedIds.has(id)){savedIds.delete(id);btn.classList.remove("saved");}
+  else{savedIds.add(id);btn.classList.add("saved");}
+  updateSavedCount();
+}
+
+function toggleSaveModal(id){
+  if(savedIds.has(id))savedIds.delete(id);else savedIds.add(id);
+  updateSavedCount();
+  const btn=document.getElementById("modalSaveBtn");
+  if(btn)btn.innerHTML=savedIds.has(id)?"<i class='ti ti-bookmark'></i> Saved":"<i class='ti ti-bookmark'></i> Save";
+}
+
+function updateSavedCount(){
+  const c=document.getElementById("savedCount");
+  c.textContent=savedIds.size;
+  c.style.display=savedIds.size>0?"inline":"none";
+}
+
+function setView(v){
+  viewMode=v;
+  document.getElementById("gridBtn").classList.toggle("on",v==="grid");
+  document.getElementById("listBtn").classList.toggle("on",v==="list");
+  renderCards();
+}
+
+function setNav(page,btn){
+  document.querySelectorAll(".nav-pill").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("browsePage").style.display=page==="browse"?"block":"none";
+  document.getElementById("savedPage").style.display=page==="saved"?"block":"none";
+  document.getElementById("profilePage").style.display=page==="profile"?"block":"none";
+  if(page==="saved")renderSaved();
+}
+
+function renderSaved(){
+  const grid=document.getElementById("savedGrid");
+  const items=DATA.filter(s=>savedIds.has(s.id));
+  if(!items.length){grid.innerHTML=`<div class="empty-state"><i class="ti ti-bookmark" aria-hidden="true"></i>No saved scholarships yet.<br><span style="font-size:12px">Browse and click the bookmark icon to save ones you like.</span></div>`;return;}
+  grid.className="grid-view";
+  grid.innerHTML=items.map(s=>cardHTML(s,false)).join("");
+}
+
+function matchProfile(){
+  const state=document.getElementById("pfState").value;
+  const level=document.getElementById("pfLevel").value;
+  const income=parseFloat(document.getElementById("pfIncome").value);
+  const cat=document.getElementById("pfCat").value;
+  const matched=DATA.filter(s=>{
+    const stateOk=s.state==="All India"||(state==="All India")||s.state===state;
+    const levelOk=s.levels.includes(level);
+    const incomeOk=s.incomeLimit>=income||s.incomeLimit===99;
+    const catOk=s.cats.includes(cat)||s.cats.includes("General");
+    return stateOk&&levelOk&&incomeOk&&catOk;
+  }).sort((a,b)=>b.amount-a.amount);
+  document.getElementById("matchResult").textContent=`${matched.length} scholarships found for you`;
+  const grid=document.getElementById("matchedGrid");
+  grid.className="grid-view";
+  if(!matched.length){grid.innerHTML=`<div class="empty-state"><i class="ti ti-search-off" aria-hidden="true"></i>No exact matches. Try adjusting income or category.</div>`;return;}
+  grid.innerHTML=matched.map(s=>cardHTML(s,false)).join("");
+}
+
+function resetAll(){
+  document.getElementById("mainSearch").value="";
+  document.getElementById("amtRange").value=0;
+  document.getElementById("amtVal").textContent="₹0";
+  document.querySelector('input[name="dlFilter"][value="all"]').checked=true;
+  activeLevelChip="All";
+  activeTypes=new Set(TYPES);activeCats=new Set(CATS);activeStates=new Set(STATES);
+  document.querySelectorAll('.sb-opt input[type=checkbox]').forEach(cb=>cb.checked=true);
+  document.querySelectorAll(".cat-chip").forEach((b,i)=>{b.classList.toggle("on",i===0);});
+  renderCards();
+}
+
+buildSidebar();
+renderCards();
+</script>
